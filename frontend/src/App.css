@@ -1,0 +1,136 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#0f172a;
+}
+
+.app-container{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+  color:white;
+  padding:40px;
+}
+
+.main-content{
+  max-width:1200px;
+  margin:auto;
+}
+
+.main-title{
+  text-align:center;
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#cbd5e1;
+  margin-bottom:40px;
+}
+
+.grid-layout{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+  gap:30px;
+  margin-bottom:40px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  padding:25px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.card h2{
+  margin-bottom:20px;
+}
+
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-group label{
+  display:block;
+  margin-bottom:8px;
+}
+
+.form-group input,
+.form-group textarea{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:rgba(255,255,255,0.1);
+  color:white;
+}
+
+.primary-btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:bold;
+}
+
+.primary-btn:hover{
+  background:#1d4ed8;
+}
+
+.candidate-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.candidate-card{
+  background:rgba(255,255,255,0.08);
+  padding:20px;
+  border-radius:16px;
+}
+
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:10px;
+}
+
+.skill-badge{
+  background:#2563eb;
+  padding:6px 12px;
+  border-radius:30px;
+  font-size:12px;
+}
+
+.score-box{
+  margin-top:15px;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  font-weight:bold;
+}
+
+.high{
+  background:rgba(34,197,94,0.2);
+  color:#22c55e;
+}
+
+.medium{
+  background:rgba(234,179,8,0.2);
+  color:#eab308;
+}
+
+.low{
+  background:rgba(239,68,68,0.2);
+  color:#ef4444;
+}
