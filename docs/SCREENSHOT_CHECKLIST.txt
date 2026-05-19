@@ -1,0 +1,11 @@
+Add these screenshots before your final Moodle submission:
+
+1. Complaint registration form filled and submitted
+2. Complaint list page with filters
+3. Complaint status update screen
+4. AI analysis result display
+5. Signup and login success
+6. Postman or Thunder Client API request screenshots
+7. MongoDB collection screenshot
+8. Render deployment success screenshot
+9. Live frontend and backend URL test screenshots

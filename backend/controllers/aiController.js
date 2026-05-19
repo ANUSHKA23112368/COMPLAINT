@@ -1,53 +1,46 @@
-const axios = require("axios");
-const Candidate = require("../models/Candidate");
+const Complaint = require("../models/Complaint");
+const { analyzeComplaint } = require("../utils/analyzeComplaint");
 
-exports.aiShortlist = async (req, res) => {
-
+exports.analyzeComplaintData = async (req, res) => {
     try {
+        let complaint = null;
+        let payload = req.body;
 
-        const { requiredSkills, minExperience } = req.body;
+        if (req.body.complaintId) {
+            complaint = await Complaint.findById(req.body.complaintId);
 
-        const candidates = await Candidate.find();
-
-        const prompt = `
-Job requires:
-Skills: ${requiredSkills.join(", ")}
-Minimum Experience: ${minExperience} years
-
-Candidates:
-${candidates.map((c, i) =>
-`${i + 1}. ${c.name}
-Skills: ${c.skills.join(", ")}
-Experience: ${c.experience} years
-Bio: ${c.bio}`
-).join("\n\n")}
-
-Rank candidates and explain why they are suitable.
-`;
-
-        const response = await axios.post(
-            "https://openrouter.ai/api/v1/chat/completions",
-            {
-                model: "openai/gpt-5.2",
-                messages: [
-                    {
-                        role: "user",
-                        content: prompt
-                    }
-                ]
-            },
-            {
-                headers: {
-                    Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-                    "Content-Type": "application/json"
-                }
+            if (!complaint) {
+                return res.status(404).json({
+                    message: "Complaint not found"
+                });
             }
-        );
 
-        res.json(response.data);
+            payload = complaint.toObject();
+        }
 
+        if (!payload.title || !payload.description) {
+            return res.status(400).json({
+                message: "Complaint title and description are required"
+            });
+        }
+
+        const analysis = await analyzeComplaint(payload);
+
+        if (complaint) {
+            complaint.priority = analysis.priority;
+            complaint.department = analysis.department;
+            complaint.summary = analysis.summary;
+            complaint.autoResponse = analysis.autoResponse;
+            complaint.analysisSource = analysis.analysisSource;
+            await complaint.save();
+        }
+
+        res.json({
+            message: "Complaint analyzed successfully",
+            analysis,
+            complaint
+        });
     } catch (error) {
-
         res.status(500).json({
             message: error.message
         });

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Based Smart Complaint Management System Report</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 36px;
+      color: #14213d;
+      line-height: 1.5;
+      background: #ffffff;
+    }
+
+    h1, h2, h3 {
+      color: #0a4f92;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .box {
+      border: 1px solid #c5d7ea;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      background: #f8fbfe;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+
+    th, td {
+      border: 1px solid #9bb6d1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    th {
+      background: #dceaf7;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .placeholder {
+      height: 150px;
+      border: 2px dashed #8ba9c8;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #5f7691;
+      background: #f5f9fd;
+      margin-top: 10px;
+    }
+
+    .small {
+      font-size: 13px;
+    }
+
+    ul {
+      margin-top: 8px;
+    }
+
+    @media print {
+      body {
+        margin: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>AI-Based Smart Complaint Management System</h1>
+  <p class="subtitle">
+    B.Tech 4th Semester | AI Driven Full Stack Development (AI308B) |
+    MERN Stack Case Study Report
+  </p>
+
+  <div class="box">
+    <h2>1. Project Overview</h2>
+    <p>
+      This project is a MERN Stack complaint management application that allows
+      users to register complaints online, track complaints, update complaint
+      status and use AI to identify complaint priority, suggest the responsible
+      department, generate an auto-response and summarize the complaint text.
+    </p>
+    <p>
+      The application was reframed with minimal structural changes from an
+      existing AI candidate shortlisting project into a complaint-focused exam
+      case study.
+    </p>
+  </div>
+
+  <div class="box">
+    <h2>2. Technology Stack</h2>
+    <table>
+      <tr><th>Layer</th><th>Technology</th></tr>
+      <tr><td>Frontend</td><td>React, Axios, CSS</td></tr>
+      <tr><td>Backend</td><td>Node.js, Express.js</td></tr>
+      <tr><td>Database</td><td>MongoDB with Mongoose</td></tr>
+      <tr><td>Authentication</td><td>JWT, bcryptjs</td></tr>
+      <tr><td>AI Integration</td><td>OpenRouter API with heuristic fallback</td></tr>
+      <tr><td>Deployment</td><td>Render</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h2>3. Frontend Modules Implemented</h2>
+    <ul>
+      <li>Complaint Registration Form</li>
+      <li>Complaint List Page</li>
+      <li>Complaint Status Update Page</li>
+      <li>AI Analysis Result Display</li>
+      <li>Secure Authentication Panel</li>
+    </ul>
+    <div class="placeholder">Insert frontend dashboard screenshot here</div>
+  </div>
+
+  <div class="box">
+    <h2>4. Complaint Schema</h2>
+    <pre>const ComplaintSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  title: String,
+  description: String,
+  category: String,
+  location: String,
+  status: { type: String, default: "Pending" },
+  priority: String,
+  department: String,
+  summary: String,
+  autoResponse: String
+}, { timestamps: true });</pre>
+  </div>
+
+  <div class="box">
+    <h2>5. Required API Endpoints</h2>
+    <table>
+      <tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+      <tr><td>POST</td><td>/api/auth/signup</td><td>Create user account</td></tr>
+      <tr><td>POST</td><td>/api/auth/login</td><td>Generate JWT token</td></tr>
+      <tr><td>POST</td><td>/api/complaints</td><td>Add complaint</td></tr>
+      <tr><td>GET</td><td>/api/complaints</td><td>Get all complaints</td></tr>
+      <tr><td>PUT</td><td>/api/complaints/:id</td><td>Update complaint status</td></tr>
+      <tr><td>DELETE</td><td>/api/complaints/:id</td><td>Delete complaint</td></tr>
+      <tr><td>GET</td><td>/api/complaints/search?location=Ghaziabad</td><td>Search by location</td></tr>
+      <tr><td>POST</td><td>/api/ai/analyze</td><td>Analyze complaint with AI</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h2>6. Sample Request Body</h2>
+    <pre>{
+  "name": "Rahul Kumar",
+  "email": "rahul@gmail.com",
+  "title": "Water Leakage Issue",
+  "description": "Water pipeline damaged near market area.",
+  "category": "Water Supply",
+  "location": "Ghaziabad",
+  "status": "Pending"
+}</pre>
+  </div>
+
+  <div class="box">
+    <h2>7. AI Output Example</h2>
+    <pre>{
+  "priority": "High",
+  "department": "Water Department",
+  "summary": "Water leakage reported near the market area in Ghaziabad.",
+  "autoResponse": "Dear Rahul Kumar, your complaint has been registered and forwarded to the Water Department."
+}</pre>
+    <div class="placeholder">Insert AI result screenshot here</div>
+  </div>
+
+  <div class="box">
+    <h2>8. Authentication and Security</h2>
+    <ul>
+      <li>JWT token generation on login and signup</li>
+      <li>bcryptjs hashing for password encryption</li>
+      <li>Protected routes for complaint management</li>
+      <li>Validation for missing fields and invalid email format</li>
+    </ul>
+    <div class="placeholder">Insert login/signup screenshot here</div>
+  </div>
+
+  <div class="box">
+    <h2>9. Test Cases</h2>
+    <table>
+      <tr><th>Test Case</th><th>Expected Output</th></tr>
+      <tr><td>Add valid complaint</td><td>Complaint stored successfully</td></tr>
+      <tr><td>Missing title field</td><td>Validation error</td></tr>
+      <tr><td>Invalid email</td><td>Error message</td></tr>
+      <tr><td>Filter by location</td><td>Matching complaints displayed</td></tr>
+      <tr><td>Valid login</td><td>Token generated</td></tr>
+      <tr><td>Invalid password</td><td>Unauthorized error</td></tr>
+      <tr><td>Access without token</td><td>Access denied</td></tr>
+      <tr><td>Stored password</td><td>Encrypted format</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h2>10. Code Output and Database Proof</h2>
+    <div class="placeholder">Insert complaint form output screenshot here</div>
+    <div class="placeholder">Insert complaint list and status update screenshot here</div>
+    <div class="placeholder">Insert MongoDB collection screenshot here</div>
+  </div>
+
+  <div class="box">
+    <h2>11. Postman or Thunder Client Evidence</h2>
+    <p class="small">
+      Capture and paste screenshots for each HTTP request:
+    </p>
+    <ul>
+      <li>Signup request</li>
+      <li>Login request</li>
+      <li>Add complaint request</li>
+      <li>Get all complaints request</li>
+      <li>Update complaint status request</li>
+      <li>Search complaint by location request</li>
+      <li>AI analyze request</li>
+    </ul>
+    <div class="placeholder">Insert Postman or Thunder Client screenshots here</div>
+  </div>
+
+  <div class="box">
+    <h2>12. Render Deployment</h2>
+    <p>
+      The project includes a <strong>render.yaml</strong> file for monorepo
+      deployment on Render. Deploy the backend as a Node web service and the
+      frontend as a static site.
+    </p>
+    <ul>
+      <li>Live Frontend URL: Add after deployment</li>
+      <li>Backend API URL: Add after deployment</li>
+      <li>GitHub Repository Link: Add after pushing code</li>
+    </ul>
+    <div class="placeholder">Insert Render deployment success screenshot here</div>
+  </div>
+
+  <div class="box">
+    <h2>13. Folder Structure and Reusability</h2>
+    <pre>backend/
+  controllers/
+  middleware/
+  models/
+  routes/
+  utils/
+frontend/
+  src/components/
+docs/
+render.yaml</pre>
+    <p>
+      The application follows clear naming conventions, reusable React components,
+      modular Express routes/controllers and structured documentation.
+    </p>
+  </div>
+
+  <div class="box">
+    <h2>14. Submission Checklist</h2>
+    <ul>
+      <li>Code included</li>
+      <li>Output screenshots included</li>
+      <li>Postman or Thunder Client screenshots included</li>
+      <li>MongoDB storage screenshot included</li>
+      <li>Render deployment screenshot included</li>
+      <li>Live URLs added</li>
+      <li>GitHub repository link added</li>
+    </ul>
+  </div>
+</body>
+</html>
